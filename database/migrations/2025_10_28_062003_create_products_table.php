@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-
+use  Illuminate\Database\QueryException;
 return new class extends Migration {
     /**
      * Run the migrations.
@@ -16,6 +16,7 @@ return new class extends Migration {
             $table->text('description');
             $table->integer('price');
             $table->string('image');
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }
