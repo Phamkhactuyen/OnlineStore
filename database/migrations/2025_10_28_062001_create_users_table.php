@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->string('name');
             $table->string('email');
             $table->string('password');
-            $table->string('role');
+            $table->string('role')->default('user');
             $table->integer('balance')->default(0);
             $table->timestamps();
         });

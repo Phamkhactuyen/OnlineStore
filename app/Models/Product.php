@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Item;
 class Product extends Model
 {
     use HasFactory;
@@ -90,4 +91,21 @@ class Product extends Model
     // Laravel sẽ tự hiểu khóa ngoại là 'category_id'
     return $this->belongsTo(Category::class);
     }
+    public static function sumPricesByQuantities($products, $productsInSession)
+    {
+    $total = 0;
+    foreach ($products as $product) {
+    $total = $total + ($product->getPrice()*$productsInSession[$product->getId()]);
+    }
+    return $total;
+    }
+    public function items() {
+        return $this->hasMany(Item::class);
+        }
+        public function getItems() {
+        return $this->items;
+        }
+        public function setItems($items) {
+        $this->items = $items;
+        }
 }
